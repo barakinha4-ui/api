@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Security Report — https://api.example.com</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;--primary:#1e40af}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.header{background:linear-gradient(135deg,#1e3a8a,#1e40af 50%,#3b82f6);color:#fff;padding:40px 48px}
+.header h1{font-size:2rem;font-weight:700;margin-bottom:8px}
+.header .meta{opacity:.85;font-size:.875rem;display:flex;gap:20px;flex-wrap:wrap;margin-top:8px}
+.container{max-width:1300px;margin:0 auto;padding:32px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.card .lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.card .val{font-size:1.9rem;font-weight:700}
+.score-card{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff}
+.score-card .lbl{color:rgba(255,255,255,.7)}
+.score-bar{background:rgba(255,255,255,.2);border-radius:999px;height:8px;margin-top:10px;overflow:hidden}
+.score-fill{height:100%;border-radius:999px;background:#fff}
+section{margin-bottom:32px}
+section h2{font-size:1.2rem;font-weight:700;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+.finding{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.fhdr{padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.fhdr:hover{filter:brightness(.97)}
+.badge{padding:2px 9px;border-radius:999px;font-size:.65rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.fbody{padding:20px;border-top:1px solid var(--border);display:none}
+.fbody.open{display:block}
+.ftitle{font-weight:600;flex:1;font-size:.95rem}
+.cvss-tag{background:#f1f5f9;color:var(--muted);padding:2px 7px;border-radius:6px;font-size:.72rem;font-family:monospace}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{text-align:left;padding:7px 12px;background:#f1f5f9;font-weight:600;font-size:.7rem;text-transform:uppercase;color:var(--muted)}
+td{padding:7px 12px;border-top:1px solid var(--border);vertical-align:top}
+td:first-child{font-weight:500;color:var(--muted);width:130px;white-space:nowrap}
+pre{background:#0f172a;color:#94a3b8;padding:14px;border-radius:8px;overflow-x:auto;font-size:.78rem;margin-top:10px;white-space:pre-wrap;word-break:break-all}
+.rec{background:#f0fdf4;border-left:3px solid #16a34a;padding:12px 15px;border-radius:0 8px 8px 0;font-size:.85rem;margin-top:10px}
+.desc{font-size:.875rem;color:var(--muted);line-height:1.65;margin-bottom:10px}
+.waf-banner{background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:12px 16px;margin-bottom:22px;font-size:.875rem}
+.tech{background:#dbeafe;color:#1d4ed8;margin:2px}
+.conf{color:#16a34a;font-size:.72rem;font-weight:600}
+.unconf{color:#d97706;font-size:.72rem;font-weight:600}
+.toggle{margin-left:auto;font-size:.8rem}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);margin-top:24px}
+@media(max-width:640px){.header{padding:24px 16px}.container{padding:16px}}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🔐 API Security Audit Report</h1>
+  <div class="meta">
+    <span>🎯 <strong>https://api.example.com</strong></span>
+    <span>📅 2025-03-05 10:00:00 UTC</span>
+    <span>⏱ 167.4s</span>
+    <span>📡 412 requests</span>
+    <span>🔌 v2.0</span>
+  </div>
+</div>
+<div class="container">
+  <div class="waf-banner">🛡 WAF detected: <strong>Cloudflare</strong> (91% confidence)</div>
+  <div class="grid">
+    <div class="card score-card">
+      <div class="lbl">Security Score</div>
+      <div class="val">0/100</div>
+      <div class="score-bar"><div class="score-fill" style="width:0%"></div></div>
+      <div style="margin-top:7px;font-size:.8rem;opacity:.8">Rating: F</div>
+    </div>
+    <div class="card" style="border-top:3px solid #dc2626"><div class="lbl">🔴 CRITICAL</div><div class="val" style="color:#dc2626">6</div></div><div class="card" style="border-top:3px solid #ea580c"><div class="lbl">🟠 HIGH</div><div class="val" style="color:#ea580c">4</div></div><div class="card" style="border-top:3px solid #d97706"><div class="lbl">🟡 MEDIUM</div><div class="val" style="color:#d97706">1</div></div><div class="card" style="border-top:3px solid #2563eb"><div class="lbl">🔵 LOW</div><div class="val" style="color:#2563eb">0</div></div><div class="card"><div class="lbl">Highest CVSS</div><div class="val">10.0</div></div><div class="card"><div class="lbl">Endpoints Found</div><div class="val">8</div></div>
+  </div>
+  <div class='card' style='margin-bottom:24px'><div class='lbl'>Technologies detected</div><div style='margin-top:8px'><span class="badge tech">nginx/1.24</span><span class="badge tech">Express.js</span><span class="badge tech">PostgreSQL</span><span class="badge tech">GraphQL API</span></div></div>
+  <section>
+    <h2>🔍 Findings (11 total)</h2>
+    <div class="finding">
+  <div class="fhdr" style="background:#fef2f2">
+    <span class="badge" style="background:#dc2626;color:#fff">CRITICAL</span>
+    <span class="ftitle">Error-Based SQL Injection Detected</span>
+    <span class="cvss-tag">CVSS 10.0</span>
+    <span class="conf">✅ Confirmed</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="fbody">
+    <table>
+      <tr><th colspan="2">Finding Details</th></tr>
+      <tr><td>ID</td><td><code>4B960190</code></td></tr>
+      <tr><td>Type</td><td>SQL Injection (Error-Based)</td></tr>
+      <tr><td>Endpoint</td><td><code>https://api.example.com/api/v1/users</code></td></tr>
+      <tr><td>Method</td><td><code>GET</code></td></tr>
+      <tr><td>Parameter</td><td>id</td></tr>
+      <tr><td>HTTP Status</td><td>500</td></tr>
+      <tr><td>OWASP</td><td>A03:2021 - Injection</td></tr>
+      <tr><td>CVSS Vector</td><td><code style="font-size:.72rem">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></td></tr>
+      <tr><td>Response Time</td><td>84ms</td></tr>
+      <tr><td>Module</td><td>sqli</td></tr>
+    </table>
+    <p class="desc" style="margin-top:14px"><strong>Description:</strong><br>Injecting &#x27; OR &#x27;1&#x27;=&#x27;1 into parameter &#x27;id&#x27; triggers raw SQL error messages. The server is concatenating user input directly into SQL queries.</p>
+    <p style='margin-top:10px'><strong>Payload:</strong></p><pre>&#x27; OR &#x27;1&#x27;=&#x27;1</pre>
+    <p style='margin-top:10px'><strong>Server Response:</strong></p><pre>You have an error in your SQL syntax near &#x27;&#x27;&#x27; at line 1 — mysql_query() failed</pre>
+    <div class="rec" style="margin-top:12px"><strong>✅ Recommendation:</strong><ul style="margin-top:6px;padding-left:16px"><li>Use parameterized queries/prepared statements for ALL database operations.</li><li>Apply an ORM (SQLAlchemy, Sequelize) that auto-escapes input.</li><li>Validate and sanitize all inputs with strict allowlists.</li><li>Disable verbose database errors in production.</li></ul></div>
+    <div style="margin-top:4px"><a href="https://owasp.org/www-community/attacks/SQL_Injection" style="font-size:.8rem">https://owasp.org/www-community/attacks/SQL_Injection</a></div><div style="margin-top:4px"><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" style="font-size:.8rem">https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</a></div>
+    <p style='margin-top:10px;font-size:.72rem;color:#94a3b8'>Tags: <code>sqli</code> <code>error-based</code> <code>critical</code></p>
+  </div>
+</div>
+<div class="finding">
+  <div class="fhdr" style="background:#fef2f2">
+    <span class="badge" style="background:#dc2626;color:#fff">CRITICAL</span>
+    <span class="ftitle">JWT &#x27;none&#x27; Algorithm — Signature Bypass</span>
+    <span class="cvss-tag">CVSS 9.4</span>
+    <span class="conf">✅ Confirmed</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="fbody">
+    <table>
+      <tr><th colspan="2">Finding Details</th></tr>
+      <tr><td>ID</td><td><code>8EC6DDC7</code></td></tr>
+      <tr><td>Type</td><td>JWT Algorithm Confusion (alg:none)</td></tr>
+      <tr><td>Endpoint</td><td><code>https://api.example.com/api/v1/users</code></td></tr>
+      <tr><td>Method</td><td><code>GET</code></td></tr>
+      <tr><td>Parameter</td><td>—</td></tr>
+      <tr><td>HTTP Status</td><td>200</td></tr>
+      <tr><td>OWASP</td><td>API2:2023 - Broken Authentication</td></tr>
+      <tr><td>CVSS Vector</td><td><code style="font-size:.72rem">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N</code></td></tr>
+      <tr><td>Response Time</td><td>52ms</td></tr>
+      <tr><td>Module</td><td>jwt</td></tr>
+    </table>
+    <p class="desc" style="margin-top:14px"><strong>Description:</strong><br>Server accepted a JWT with alg=&#x27;none&#x27; and no signature — forged token with role=&#x27;admin&#x27; granted full access without a valid signing key.</p>
+    <p style='margin-top:10px'><strong>Payload:</strong></p><pre>eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiIxMjM0Iiwicm9sZSI6ImFkbWluIn0.</pre>
+    <p style='margin-top:10px'><strong>Server Response:</strong></p><pre>[{&quot;id&quot;:1,&quot;email&quot;:&quot;admin@example.com&quot;},{&quot;id&quot;:2,&quot;email&quot;:&quot;user@example.com&quot;}]</pre>
+    <div class="rec" style="margin-top:12px"><strong>✅ Recommendation:</strong><ul style="margin-top:6px;padding-left:16px"><li>Explicitly allowlist permitted algorithms — never accept &#x27;none&#x27;.</li><li>Use PyJWT with algorithms=[&#x27;HS256&#x27;] argument.</li><li>Always verify the signature before trusting any claims.</li><li>Rotate signing keys immediately.</li></ul></div>
+    <div style="margin-top:4px"><a href="https://portswigger.net/web-security/jwt/algorithm-confusion" style="font-size:.8rem">https://portswigger.net/web-security/jwt/algorithm-confusion</a></div>
+    <p style='margin-top:10px;font-size:.72rem;color:#94a3b8'>Tags: <code>jwt</code> <code>none-alg</code></p>
+  </div>
+</div>
+<div class="finding">
+  <div class="fhdr" style="background:#fef2f2">
+    <span class="badge" style="background:#dc2626;color:#fff">CRITICAL</span>
+    <span class="ftitle">SSTI — Remote Code Execution Risk</span>
+    <span class="cvss-tag">CVSS 10.0</span>
+    <span class="conf">✅ Confirmed</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="fbody">
+    <table>
+      <tr><th colspan="2">Finding Details</th></tr>
+      <tr><td>ID</td><td><code>DBD3197D</code></td></tr>
+      <tr><td>Type</td><td>Server-Side Template Injection (SSTI)</td></tr>
+      <tr><td>Endpoint</td><td><code>https://api.example.com/api/v1/products</code></td></tr>
+      <tr><td>Method</td><td><code>GET</code></td></tr>
+      <tr><td>Parameter</td><td>search</td></tr>
+      <tr><td>HTTP Status</td><td>200</td></tr>
+      <tr><td>OWASP</td><td>A03:2021 - Injection (SSTI)</td></tr>
+      <tr><td>CVSS Vector</td><td><code style="font-size:.72rem">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></td></tr>
+      <tr><td>Response Time</td><td>121ms</td></tr>
+      <tr><td>Module</td><td>xss</td></tr>
+    </table>
+    <p class="desc" style="margin-top:14px"><strong>Description:</strong><br>Probe {{7*7}} was server-evaluated to 49 — confirms Jinja2/Twig SSTI. User input passed directly to template engine. SSTI typically leads to RCE.</p>
+    <p style='margin-top:10px'><strong>Payload:</strong></p><pre>{{7*7}}</pre>
+    <p style='margin-top:10px'><strong>Server Response:</strong></p><pre>{&quot;results&quot;:[{&quot;name&quot;:&quot;49 found&quot;}]}</pre>
+    <div class="rec" style="margin-top:12px"><strong>✅ Recommendation:</strong><ul style="margin-top:6px;padding-left:16px"><li>Never pass user input to template render functions.</li><li>Use template sandboxing (Jinja2 SandboxedEnvironment).</li><li>Validate/reject template metacharacters.</li></ul></div>
+    <div style="margin-top:4px"><a href="https://portswigger.net/web-security/server-side-template-injection" style="font-size:.8rem">https://portswigger.net/web-security/server-side-template-injection</a></div>
+    <p style='margin-top:10px;font-size:.72rem;color:#94a3b8'>Tags: <code>ssti</code> <code>rce</code></p>
+  </div>
+</div>
+<div class="finding">
+  <div class="fhdr" style="background:#fef2f2">
+    <span class="badge" style="background:#dc2626;color:#fff">CRITICAL</span>
+    <span class="ftitle">SSRF: AWS IAM Credentials Accessible</span>
+    <span class="cvss-tag">CVSS 10.0</span>
+    <span class="conf">✅ Confirmed</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="fbody">
+    <table>
+      <tr><th colspan="2">Finding Details</th></tr>
+      <tr><td>ID</td><td><code>E0484539</code></td></tr>
+      <tr><td>Type</td><td>SSRF — AWS Metadata</td></tr>
+      <tr><td>Endpoint</td><td><code>https://api.example.com/api/v1/products</code></td></tr>
+      <tr><td>Method</td><td><code>GET</code></td></tr>
+      <tr><td>Parameter</td><td>imageUrl</td></tr>
+      <tr><td>HTTP Status</td><td>200</td></tr>
+      <tr><td>OWASP</td><td>A10:2021 - Server-Side Request Forgery</td></tr>
+      <tr><td>CVSS Vector</td><td><code style="font-size:.72rem">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></td></tr>
+      <tr><td>Response Time</td><td>198ms</td></tr>
+      <tr><td>Module</td><td>ssrf</td></tr>
+    </table>
+    <p class="desc" style="margin-top:14px"><strong>Description:</strong><br>SSRF via imageUrl parameter fetched AWS metadata endpoint and returned live IAM credentials. Full AWS account compromise is possible.</p>
+    <p style='margin-top:10px'><strong>Payload:</strong></p><pre>http://169.254.169.254/latest/meta-data/iam/security-credentials/</pre>
+    <p style='margin-top:10px'><strong>Server Response:</strong></p><pre>{&quot;AccessKeyId&quot;:&quot;AKIA...&quot;,&quot;SecretAccessKey&quot;:&quot;wJalr...&quot;,&quot;Token&quot;:&quot;AQoD...&quot;}</pre>
+    <div class="rec" style="margin-top:12px"><strong>✅ Recommendation:</strong><ul style="margin-top:6px;padding-left:16px"><li>Implement strict URL allowlisting.</li><li>Block requests to RFC 1918 and link-local (169.254.0.0/16).</li><li>Enforce IMDSv2 (token-required metadata).</li><li>Rotate the exposed credentials immediately.</li></ul></div>
+    
+    <p style='margin-top:10px;font-size:.72rem;color:#94a3b8'>Tags: <code>ssrf</code> <code>cloud</code> <code>critical</code></p>
+  </div>
+</div>
+<div class="finding">
+  <div class="fhdr" style="background:#fef2f2">
+    <span class="badge" style="background:#dc2626;color:#fff">CRITICAL</span>
+    <span class="ftitle">Default Credentials: admin/admin</span>
+    <span class="cvss-tag">CVSS 10.0</span>
+    <span class="conf">✅ Confirmed</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="fbody">
+    <table>
+      <tr><th colspan="2">Finding Details</th></tr>
+      <tr><td>ID</td><td><code>876FE490</code></td></tr>
+      <tr><td>Type</td><td>Default Credentials Accepted</td></tr>
+      <tr><td>Endpoint</td><td><code>https://api.example.com/api/v1/auth/login</code></td></tr>
+      <tr><td>Method</td><td><code>POST</code></td></tr>
+      <tr><td>Parameter</td><td>—</td></tr>
+      <tr><td>HTTP Status</td><td>200</td></tr>
+      <tr><td>OWASP</td><td>API2:2023 - Broken Authentication</td></tr>
+      <tr><td>CVSS Vector</td><td><code style="font-size:.72rem">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></td></tr>
+      <tr><td>Response Time</td><td>312ms</td></tr>
+      <tr><td>Module</td><td>auth</td></tr>
+    </table>
+    <p class="desc" style="margin-top:14px"><strong>Description:</strong><br>Default credential pair admin/admin was accepted. Full admin access granted via returned JWT.</p>
+    <p style='margin-top:10px'><strong>Payload:</strong></p><pre>{&quot;username&quot;:&quot;admin&quot;,&quot;password&quot;:&quot;admin&quot;}</pre>
+    <p style='margin-top:10px'><strong>Server Response:</strong></p><pre>{&quot;token&quot;:&quot;eyJhbGciOiJIUzI1NiJ9...&quot;,&quot;role&quot;:&quot;admin&quot;,&quot;expires_in&quot;:3600}</pre>
+    <div class="rec" style="margin-top:12px"><strong>✅ Recommendation:</strong><ul style="margin-top:6px;padding-left:16px"><li>Remove all default credentials immediately.</li><li>Force password change on first login.</li><li>Enforce a strong password policy (min 12 chars, complexity).</li></ul></div>
+    
+    <p style='margin-top:10px;font-size:.72rem;color:#94a3b8'>Tags: <code>auth</code> <code>default-creds</code></p>
+  </div>
+</div>
+<div class="finding">
+  <div class="fhdr" style="background:#fef2f2">
+    <span class="badge" style="background:#dc2626;color:#fff">CRITICAL</span>
+    <span class="ftitle">Spring Boot Actuator /env Exposes Secrets</span>
+    <span class="cvss-tag">CVSS 8.6</span>
+    <span class="conf">✅ Confirmed</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="fbody">
+    <table>
+      <tr><th colspan="2">Finding Details</th></tr>
+      <tr><td>ID</td><td><code>A3AF5E8B</code></td></tr>
+      <tr><td>Type</td><td>Debug Endpoint Exposed: /actuator/env</td></tr>
+      <tr><td>Endpoint</td><td><code>https://api.example.com/actuator/env</code></td></tr>
+      <tr><td>Method</td><td><code>GET</code></td></tr>
+      <tr><td>Parameter</td><td>—</td></tr>
+      <tr><td>HTTP Status</td><td>200</td></tr>
+      <tr><td>OWASP</td><td>API8:2023 - Security Misconfiguration</td></tr>
+      <tr><td>CVSS Vector</td><td><code style="font-size:.72rem">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N</code></td></tr>
+      <tr><td>Response Time</td><td>0ms</td></tr>
+      <tr><td>Module</td><td>misconfig</td></tr>
+    </table>
+    <p class="desc" style="margin-top:14px"><strong>Description:</strong><br>Spring Boot Actuator /actuator/env endpoint exposed containing DB_PASSWORD, AWS credentials, and JWT signing secret.</p>
+    
+    <p style='margin-top:10px'><strong>Server Response:</strong></p><pre>{&quot;DB_PASSWORD&quot;:&quot;prod_s3cret!&quot;,&quot;AWS_SECRET_ACCESS_KEY&quot;:&quot;wJalr...&quot;,&quot;JWT_SECRET&quot;:&quot;supersecret&quot;}</pre>
+    <div class="rec" style="margin-top:12px"><strong>✅ Recommendation:</strong><ul style="margin-top:6px;padding-left:16px"><li>Disable actuator endpoints in production (management.endpoints.enabled-by-default=false).</li><li>If monitoring needed, require auth + IP allowlisting.</li><li>Rotate all exposed credentials immediately.</li></ul></div>
+    
+    <p style='margin-top:10px;font-size:.72rem;color:#94a3b8'>Tags: <code>debug</code> <code>actuator</code> <code>credentials</code></p>
+  </div>
+</div>
+<div class="finding">
+  <div class="fhdr" style="background:#fff7ed">
+    <span class="badge" style="background:#ea580c;color:#fff">HIGH</span>
+    <span class="ftitle">IDOR: Accessing Other Users&#x27; Data via ID Enumeration</span>
+    <span class="cvss-tag">CVSS 8.1</span>
+    <span class="conf">✅ Confirmed</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="fbody">
+    <table>
+      <tr><th colspan="2">Finding Details</th></tr>
+      <tr><td>ID</td><td><code>B54F9D74</code></td></tr>
+      <tr><td>Type</td><td>IDOR — Sequential IDs</td></tr>
+      <tr><td>Endpoint</td><td><code>https://api.example.com/api/v1/users/1</code></td></tr>
+      <tr><td>Method</td><td><code>GET</code></td></tr>
+      <tr><td>Parameter</td><td>path_id</td></tr>
+      <tr><td>HTTP Status</td><td>200</td></tr>
+      <tr><td>OWASP</td><td>API1:2023 - Broken Object Level Authorization</td></tr>
+      <tr><td>CVSS Vector</td><td><code style="font-size:.72rem">CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N</code></td></tr>
+      <tr><td>Response Time</td><td>89ms</td></tr>
+      <tr><td>Module</td><td>idor</td></tr>
+    </table>
+    <p class="desc" style="margin-top:14px"><strong>Description:</strong><br>Sequential numeric IDs return different user objects without per-object authorization checks. Full horizontal privilege escalation.</p>
+    <p style='margin-top:10px'><strong>Payload:</strong></p><pre>Tested IDs: [2, 3, 100, 1001]</pre>
+    <p style='margin-top:10px'><strong>Server Response:</strong></p><pre>[{&quot;id&quot;:2,&quot;email&quot;:&quot;user2@example.com&quot;,&quot;phone&quot;:&quot;555-0002&quot;},{&quot;id&quot;:3,...}]</pre>
+    <div class="rec" style="margin-top:12px"><strong>✅ Recommendation:</strong><ul style="margin-top:6px;padding-left:16px"><li>Verify object ownership on every request.</li><li>Use random UUIDs instead of sequential integers.</li><li>Return 403 for unauthorized access attempts.</li></ul></div>
+    
+    <p style='margin-top:10px;font-size:.72rem;color:#94a3b8'>Tags: <code>idor</code> <code>authorization</code></p>
+  </div>
+</div>
+<div class="finding">
+  <div class="fhdr" style="background:#fff7ed">
+    <span class="badge" style="background:#ea580c;color:#fff">HIGH</span>
+    <span class="ftitle">CORS Reflects Attacker Origin + Credentials</span>
+    <span class="cvss-tag">CVSS 7.6</span>
+    <span class="conf">✅ Confirmed</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="fbody">
+    <table>
+      <tr><th colspan="2">Finding Details</th></tr>
+      <tr><td>ID</td><td><code>70F451A1</code></td></tr>
+      <tr><td>Type</td><td>CORS Origin Reflection</td></tr>
+      <tr><td>Endpoint</td><td><code>https://api.example.com/api/v1/users</code></td></tr>
+      <tr><td>Method</td><td><code>OPTIONS</code></td></tr>
+      <tr><td>Parameter</td><td>—</td></tr>
+      <tr><td>HTTP Status</td><td>0</td></tr>
+      <tr><td>OWASP</td><td>API8:2023 - Security Misconfiguration</td></tr>
+      <tr><td>CVSS Vector</td><td><code style="font-size:.72rem">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N</code></td></tr>
+      <tr><td>Response Time</td><td>0ms</td></tr>
+      <tr><td>Module</td><td>misconfig</td></tr>
+    </table>
+    <p class="desc" style="margin-top:14px"><strong>Description:</strong><br>Server reflects any Origin header value and allows credentials. Any attacker site can make authenticated cross-origin requests.</p>
+    <p style='margin-top:10px'><strong>Payload:</strong></p><pre>Origin: https://evil-attacker.com</pre>
+    <p style='margin-top:10px'><strong>Server Response:</strong></p><pre>ACAO: https://evil-attacker.com | ACAC: true</pre>
+    <div class="rec" style="margin-top:12px"><strong>✅ Recommendation:</strong><ul style="margin-top:6px;padding-left:16px"><li>Validate Origin against a strict allowlist.</li><li>Never echo the received Origin unconditionally.</li><li>Never combine Allow-Credentials: true with a reflected origin.</li></ul></div>
+    
+    <p style='margin-top:10px;font-size:.72rem;color:#94a3b8'>Tags: <code>cors</code> <code>reflection</code></p>
+  </div>
+</div>
+<div class="finding">
+  <div class="fhdr" style="background:#fff7ed">
+    <span class="badge" style="background:#ea580c;color:#fff">HIGH</span>
+    <span class="ftitle">Login Endpoint Allows Unlimited Brute Force</span>
+    <span class="cvss-tag">CVSS 7.5</span>
+    <span class="conf">✅ Confirmed</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="fbody">
+    <table>
+      <tr><th colspan="2">Finding Details</th></tr>
+      <tr><td>ID</td><td><code>2D1589C7</code></td></tr>
+      <tr><td>Type</td><td>No Rate Limiting on Login Endpoint</td></tr>
+      <tr><td>Endpoint</td><td><code>https://api.example.com/api/v1/auth/login</code></td></tr>
+      <tr><td>Method</td><td><code>POST</code></td></tr>
+      <tr><td>Parameter</td><td>—</td></tr>
+      <tr><td>HTTP Status</td><td>0</td></tr>
+      <tr><td>OWASP</td><td>API4:2023 - Unrestricted Resource Consumption</td></tr>
+      <tr><td>CVSS Vector</td><td><code style="font-size:.72rem">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</code></td></tr>
+      <tr><td>Response Time</td><td>0ms</td></tr>
+      <tr><td>Module</td><td>auth</td></tr>
+    </table>
+    <p class="desc" style="margin-top:14px"><strong>Description:</strong><br>Login endpoint accepts unlimited rapid authentication attempts. Vulnerable to credential stuffing and brute-force attacks.</p>
+    <p style='margin-top:10px'><strong>Payload:</strong></p><pre>12 rapid requests — no 429 triggered</pre>
+    <p style='margin-top:10px'><strong>Server Response:</strong></p><pre>All 12 returned {200, 401}. No Retry-After header.</pre>
+    <div class="rec" style="margin-top:12px"><strong>✅ Recommendation:</strong><ul style="margin-top:6px;padding-left:16px"><li>Rate limit: max 5 attempts/minute per IP.</li><li>Exponential backoff after failures.</li><li>Account lockout after N failures.</li><li>CAPTCHA after 3 failures.</li></ul></div>
+    
+    <p style='margin-top:10px;font-size:.72rem;color:#94a3b8'>Tags: <code>rate-limit</code> <code>brute-force</code></p>
+  </div>
+</div>
+<div class="finding">
+  <div class="fhdr" style="background:#fff7ed">
+    <span class="badge" style="background:#ea580c;color:#fff">HIGH</span>
+    <span class="ftitle">Rate Limit Bypassable via X-Forwarded-For Rotation</span>
+    <span class="cvss-tag">CVSS 7.5</span>
+    <span class="conf">✅ Confirmed</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="fbody">
+    <table>
+      <tr><th colspan="2">Finding Details</th></tr>
+      <tr><td>ID</td><td><code>A8EB0FFA</code></td></tr>
+      <tr><td>Type</td><td>Rate Limit Bypass via Header Spoofing</td></tr>
+      <tr><td>Endpoint</td><td><code>https://api.example.com/api/v1/users</code></td></tr>
+      <tr><td>Method</td><td><code>GET</code></td></tr>
+      <tr><td>Parameter</td><td>—</td></tr>
+      <tr><td>HTTP Status</td><td>0</td></tr>
+      <tr><td>OWASP</td><td>API4:2023 - Unrestricted Resource Consumption</td></tr>
+      <tr><td>CVSS Vector</td><td><code style="font-size:.72rem">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</code></td></tr>
+      <tr><td>Response Time</td><td>0ms</td></tr>
+      <tr><td>Module</td><td>misconfig</td></tr>
+    </table>
+    <p class="desc" style="margin-top:14px"><strong>Description:</strong><br>Rate limiting is implemented but uses X-Forwarded-For for IP identification, which clients can spoof to bypass throttling.</p>
+    <p style='margin-top:10px'><strong>Payload:</strong></p><pre>X-Forwarded-For: 203.0.113.{0..9}</pre>
+    <p style='margin-top:10px'><strong>Server Response:</strong></p><pre>10/10 requests returned 200 despite rate limit being active for real IP</pre>
+    <div class="rec" style="margin-top:12px"><strong>✅ Recommendation:</strong><ul style="margin-top:6px;padding-left:16px"><li>Use the real TCP connection source IP.</li><li>Only trust X-Forwarded-For from known upstream proxies.</li><li>Rate limit at network layer.</li></ul></div>
+    
+    <p style='margin-top:10px;font-size:.72rem;color:#94a3b8'>Tags: <code>rate-limit</code> <code>bypass</code> <code>header</code></p>
+  </div>
+</div>
+<div class="finding">
+  <div class="fhdr" style="background:#fffbeb">
+    <span class="badge" style="background:#d97706;color:#fff">MEDIUM</span>
+    <span class="ftitle">GraphQL Schema Fully Exposed</span>
+    <span class="cvss-tag">CVSS 5.3</span>
+    <span class="conf">✅ Confirmed</span>
+    <span class="toggle">▼</span>
+  </div>
+  <div class="fbody">
+    <table>
+      <tr><th colspan="2">Finding Details</th></tr>
+      <tr><td>ID</td><td><code>4897E580</code></td></tr>
+      <tr><td>Type</td><td>GraphQL Introspection Enabled</td></tr>
+      <tr><td>Endpoint</td><td><code>https://api.example.com/graphql</code></td></tr>
+      <tr><td>Method</td><td><code>POST</code></td></tr>
+      <tr><td>Parameter</td><td>—</td></tr>
+      <tr><td>HTTP Status</td><td>200</td></tr>
+      <tr><td>OWASP</td><td>API8:2023 - Security Misconfiguration</td></tr>
+      <tr><td>CVSS Vector</td><td><code style="font-size:.72rem">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code></td></tr>
+      <tr><td>Response Time</td><td>67ms</td></tr>
+      <tr><td>Module</td><td>graphql</td></tr>
+    </table>
+    <p class="desc" style="margin-top:14px"><strong>Description:</strong><br>GraphQL introspection enabled in production. Full schema revealed including User, Admin, PaymentInfo types.</p>
+    <p style='margin-top:10px'><strong>Payload:</strong></p><pre>{&quot;query&quot;:&quot;{ __schema { types { name } } }&quot;}</pre>
+    <p style='margin-top:10px'><strong>Server Response:</strong></p><pre>{&quot;data&quot;:{&quot;__schema&quot;:{&quot;types&quot;:[{&quot;name&quot;:&quot;User&quot;},{&quot;name&quot;:&quot;Admin&quot;},{&quot;name&quot;:&quot;PaymentInfo&quot;},...]}}}</pre>
+    <div class="rec" style="margin-top:12px"><strong>✅ Recommendation:</strong><ul style="margin-top:6px;padding-left:16px"><li>Disable introspection in production.</li><li>Implement query depth and complexity limits.</li><li>Use persisted queries for public APIs.</li></ul></div>
+    
+    <p style='margin-top:10px;font-size:.72rem;color:#94a3b8'>Tags: <code>graphql</code> <code>introspection</code></p>
+  </div>
+</div>
+  </section>
+  <section>
+    <h2>📚 References</h2>
+    <ul style="padding-left:20px;font-size:.875rem;line-height:2.2">
+      <li><a href="https://owasp.org/API-Security/">OWASP API Security Top 10 (2023)</a></li>
+      <li><a href="https://owasp.org/www-project-top-ten/">OWASP Top 10 (2021)</a></li>
+      <li><a href="https://www.first.org/cvss/v3.1/">CVSS v3.1 Specification</a></li>
+      <li><a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP Testing Guide</a></li>
+    </ul>
+  </section>
+</div>
+<footer>⚠️ Generated for authorized security testing only &nbsp;·&nbsp; API Security Scanner v2.0</footer>
+<script>
+document.querySelectorAll('.fhdr').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const b=h.nextElementSibling;
+    b.classList.toggle('open');
+    h.querySelector('.toggle').textContent=b.classList.contains('open')?'▲':'▼';
+  });
+});
+</script>
+</body></html>
